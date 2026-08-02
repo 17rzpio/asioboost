@@ -6,4 +6,8 @@ public:
 	AB();
 	virtual ~AB();
 	void main();
+	bool done_reading();
+	void read_file(std::string file_name, int buffer_amount, bool c);
+	std::string filename;
+	int buffer;
 };
