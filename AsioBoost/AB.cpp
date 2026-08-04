@@ -44,6 +44,16 @@ void AB::main() {
 	std::cout << "Chamando io.run()" << std::endl;
 	io.run();
 	std::cout << "programa finalizado" << std::endl;
+
+	std::thread ta([&io]() {
+		io.run();
+		});
+	std::thread tb([&io]() {
+		io.run();
+		});
+	ta.join();
+	tb.join();
+	std::cout << "done" << std::endl;
 }
 bool AB::done_reading() {
 	return 0;
