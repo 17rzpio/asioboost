@@ -9,5 +9,6 @@
 #include "AB.h"
 #include <boost/asio.hpp>
 
+#include <sstream>
 #include <chrono>
 #endif

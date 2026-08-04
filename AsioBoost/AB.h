@@ -10,5 +10,6 @@ public:
 	void read_file(std::string file_name, int buffer_amount, bool c);
 	std::string filename;
 	int buffer;
-	void timer_expired(const std::string& nome);
+	std::string now_time();
+	void timer_expired(const std::string& /*nome*/id);
 };

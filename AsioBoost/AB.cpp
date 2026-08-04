@@ -51,6 +51,21 @@ bool AB::done_reading() {
 void AB::read_file(std::string file_name, int buffer_amount, bool c) {
 
 }
-void timer_expired(const std::string& nome) {
-	std::cout << nome << " expirou." << std::endl;
+std::string now_time() {
+	auto agora = std::chrono::system_clock::now();
+	std::time_t tempo = std::chrono::system_clock::to_time_t(agora);
+	char buffer[20];
+#ifdef _WIN32
+	ctime_s(buffer, sizeof(buffer), &tempo);
+#else
+	ctime_r(&tempo, buffer);
+#endif
+	buffer[24] = '\0';
+	return std::string(buffer);
+}
+void timer_expired(const std::string& /*nome*/id) {
+	//std::cout << nome << " expirou." << std::endl;
+	std::cout << now_time() << " " << id << " enter.\n";
+	std::this_thread::sleep_for(std::chrono::seconds(3));
+	std::cout << now_time() << " " << id << " leave.\n";
 }
