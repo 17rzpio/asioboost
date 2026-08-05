@@ -1,7 +1,12 @@
 #include "pch.h"
 #include "AB.h"
 
-AB::AB() {
+AB::AB() : work(boost::asio::make_work_guard(local_io)),
+strand(local_io.get_executor()),
+timer1(local_io, std::chrono::seconds(5)),
+timer2(local_io, std::chrono::seconds(5)),
+timer3(local_io, std::chrono::seconds(5)),
+timer4(local_io, std::chrono::seconds(5)) {
 
 }
 AB::~AB() {
@@ -9,24 +14,10 @@ AB::~AB() {
 }
 void AB::main() {
 	std::cout << "test";
-	std::string filename = "";
-	int buffer = 0;
 	read_file(filename, buffer, done_reading());
 	// ... dowork
 	// ... dowork
 
-	boost::asio::io_context io;
-
-	// mantem o io_context ativo
-	auto work = boost::asio::make_work_guard(io);
-
-	// strand
-	boost::asio::strand<boost::asio::io_context::executor_type> strand(io.get_executor());
-
-	boost::asio::steady_timer  timer1(io, std::chrono::seconds(5));
-	boost::asio::steady_timer  timer2(io, std::chrono::seconds(5));
-	boost::asio::steady_timer  timer3(io, std::chrono::seconds(5));
-	boost::asio::steady_timer  timer4(io, std::chrono::seconds(5));
 	timer1.async_wait(
 		[](const boost::system::error_code& ec)
 		{
@@ -61,22 +52,22 @@ void AB::main() {
 				timer_expired("timer4");
 		}
 	));
-	std::thread butler([&io]() {
-		io.run();
+	std::thread butler([this]() {
+		local_io.run();
 		});
 
 	work.reset();//libera o work_guard
 	butler.join();
 	std::cout << "done." << std::endl;
 	std::cout << "Chamando io.run()" << std::endl;
-	io.run();
+	local_io.run();
 	std::cout << "programa finalizado" << std::endl;
 
-	std::thread ta([&io]() {
-		io.run();
+	std::thread ta([this]() {
+		local_io.run();
 		});
-	std::thread tb([&io]() {
-		io.run();
+	std::thread tb([this]() {
+		local_io.run();
 		});
 	work.reset();//libera o work_guard
 	ta.join();//espera as threads terminarem
