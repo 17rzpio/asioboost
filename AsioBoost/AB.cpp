@@ -6,7 +6,8 @@ strand(local_io.get_executor()),
 timer1(local_io, std::chrono::seconds(5)),
 timer2(local_io, std::chrono::seconds(5)),
 timer3(local_io, std::chrono::seconds(5)),
-timer4(local_io, std::chrono::seconds(5)) {
+timer4(local_io, std::chrono::seconds(5)),
+timer5(local_io, std::chrono::seconds(5)) {
 
 }
 AB::~AB() {
@@ -49,9 +50,18 @@ void AB::main() {
 			strand,
 		[this](const boost::system::error_code&)
 		{
-				timer_expired("timer4");
+				timer_expired("timer5");
 		}
 	));
+	timer5.async_wait(
+		[](const boost::system::error_code& ec)
+		{
+			if (!ec)
+			{
+				std::cout << "timer 2" << std::endl;
+			}
+		}
+	);
 	std::thread butler([this]() {
 		local_io.run();
 		});

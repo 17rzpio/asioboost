@@ -25,6 +25,7 @@ private:
 	boost::asio::steady_timer timer2;
 	boost::asio::steady_timer timer3;
 	boost::asio::steady_timer timer4;
+	boost::asio::steady_timer timer5;
 public:
 	AB();
 	virtual ~AB();
